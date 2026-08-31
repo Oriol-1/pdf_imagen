@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Convierte las páginas de un PDF en imágenes PNG, juntas o por separado."
+    />
+    <title>Pliego | PDF a imagen</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Pliego, inicio">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>PLIEGO</span>
+        </a>
+        <p>Tus archivos se procesan localmente y nunca salen de este dispositivo.</p>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="eyebrow"><span></span> HERRAMIENTA DE CONVERSIÓN</div>
+          <h1 id="page-title">Del documento<br />a la <em>imagen.</em></h1>
+          <p class="intro">
+            Elige las páginas que necesitas. Júntalas en una pieza vertical o
+            guárdalas como archivos independientes.
+          </p>
+        </section>
+
+        <section class="workspace" aria-label="Conversor de PDF">
+          <div id="dropzone" class="dropzone">
+            <input id="file-input" type="file" accept="application/pdf,.pdf" />
+            <div class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M14 3h14l9 9v33H14z"/><path d="M28 3v10h9M24 34V19m-6 6 6-6 6 6"/></svg>
+            </div>
+            <div>
+              <h2>Arrastra tu PDF aquí</h2>
+              <p>o pulsa para buscarlo en tu equipo</p>
+            </div>
+            <button id="browse-button" class="button button-dark" type="button">Elegir archivo</button>
+            <small>PDF · El tamaño máximo depende de tu navegador</small>
+          </div>
+
+          <div id="editor" class="editor" hidden>
+            <div class="file-summary">
+              <div class="file-badge" aria-hidden="true">PDF</div>
+              <div class="file-copy">
+                <strong id="file-name"></strong>
+                <span id="file-meta"></span>
+              </div>
+              <button id="change-file" class="text-button" type="button">Cambiar archivo</button>
+              <button id="close-file" class="close-button" type="button">
+                <span aria-hidden="true">×</span> Cerrar archivo
+              </button>
+            </div>
+
+            <div class="editor-body">
+              <aside class="options-panel">
+                <div class="step-label"><span>01</span> SELECCIONA</div>
+                <h2>¿Qué páginas?</h2>
+                <div class="quick-actions" role="group" aria-label="Selección rápida">
+                  <button id="select-all" class="chip active" type="button">Todas</button>
+                  <button id="select-odd" class="chip" type="button">Impares</button>
+                  <button id="select-even" class="chip" type="button">Pares</button>
+                  <button id="select-none" class="chip" type="button">Ninguna</button>
+                </div>
+
+                <label class="field-label" for="page-range">Páginas o intervalos</label>
+                <div class="range-row">
+                  <input id="page-range" type="text" inputmode="numeric" placeholder="Ej. 1, 3, 5-8" />
+                  <button id="apply-range" type="button" aria-label="Aplicar selección">→</button>
+                </div>
+                <p id="range-help" class="field-help">Separa páginas e intervalos con comas.</p>
+
+                <hr />
+
+                <div class="step-label"><span>02</span> CONFIGURA</div>
+                <h2>Calidad de salida</h2>
+                <label class="select-label">
+                  Resolución
+                  <select id="quality-select">
+                    <option value="1.5">Estándar · 108 dpi</option>
+                    <option value="2" selected>Alta · 144 dpi</option>
+                    <option value="3">Máxima · 216 dpi</option>
+                  </select>
+                </label>
+              </aside>
+
+              <div class="pages-area">
+                <div class="pages-heading">
+                  <div>
+                    <div class="step-label"><span>03</span> REVISA</div>
+                    <h2>Páginas del documento</h2>
+                  </div>
+                  <strong id="selection-count">0 seleccionadas</strong>
+                </div>
+                <div id="pages-grid" class="pages-grid" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <footer class="export-bar">
+              <div>
+                <span>LISTO PARA CONVERTIR</span>
+                <strong id="export-summary">Selecciona al menos una página</strong>
+              </div>
+              <div class="export-actions">
+                <button id="export-separate" class="button button-outline" type="button" disabled>
+                  Descargar separadas (.zip)
+                </button>
+                <button id="export-joined" class="button button-accent" type="button" disabled>
+                  Unir en una imagen
+                </button>
+              </div>
+            </footer>
+          </div>
+        </section>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
