@@ -1,6 +1,9 @@
 import * as pdfjsLib from "pdfjs-dist";
 import JSZip from "jszip";
+import { inject } from "@vercel/analytics";
 import "./style.css";
+
+inject();
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
   "pdfjs-dist/build/pdf.worker.min.mjs",
